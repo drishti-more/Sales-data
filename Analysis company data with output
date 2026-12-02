@@ -1,0 +1,119 @@
+
+
+import pandas as pd
+path=r"C:/Users/DRISHTI/Downloads/1Company_cleaned_sales_data.xlsx"
+print(pd.ExcelFile(path).sheet_names)
+df=pd.read_excel(path,sheet_name ="Sheet1")
+print(df.shape)
+print(df.head())
+pd.set_option("display.max_columns",None)
+pd.set_option("display.width",250)
+print(df.columns)
+print(df.head())
+
+print(df.isnull().sum())
+print(df.duplicated().sum())
+
+for col in ["Salesperson","Payment_Method","Order_Status"]:
+    df[col]=df[col].str.strip().str.title()
+print(df["Salesperson"].unique())
+print(df["Payment_Method"].unique())
+print(df["Order_Status"].unique())
+
+df["City"]=df["City"].str.strip().str.title()
+profit_by_city=df.groupby("City")["Profit_INR"].sum()
+highest_profit=profit_by_city.idxmax()
+print("the highest city wise profit",highest_profit,"-",profit_by_city.max())
+
+df["Region"]=df["Region"].str.strip().str.title()
+profit_by_region=df.groupby("Region")["Profit_INR"].sum()
+highest_profit=profit_by_region.idxmax()
+print("the highest region wise profit",highest_profit,"-",profit_by_region.max())
+
+df["Product"]=df["Product"].str.strip().str.title()
+profit_by_product=df.groupby("Product")["Profit_INR"].sum()
+highest_profit=profit_by_product.idxmax()
+print("the highest product wise profit",highest_profit,"-",profit_by_product.max())
+
+df["Salesperson"]=df["Salesperson"].str.strip().str.title()
+profit_with_salesperson=df.groupby("Salesperson")["Profit_INR"].sum()
+highest_profit=profit_with_salesperson.idxmax()
+print("the highest salesperson by profit",highest_profit,"-",profit_with_salesperson.max())
+lowest_profit=profit_with_salesperson.idxmin()
+
+payment_method_by_profit=df.groupby("Payment_Method")["Profit_INR"].sum()
+average_payment=payment_method_by_profit.mean()
+print("average payment method by profit",average_payment,"-",payment_method_by_profit.mean())
+
+most_used_payment_method=df["Payment_Method"].value_counts()
+print("the most payment method used",most_used_payment_method)
+
+order_by_payment_method=df.groupby("Order_ID")["Payment_Method"].first()
+print("order by using payment method",order_by_payment_method)
+
+profit_by_salesperson_city=df.groupby(["Salesperson","City"])["Profit_INR"].sum()
+highest_profit_city=profit_by_salesperson_city.idxmax()
+highest_profit_salesperson=profit_by_salesperson_city.idxmax()
+print("highest profit city",highest_profit_city,"-",profit_by_salesperson_city)
+print("highest profit salesperson",highest_profit_salesperson,"-",profit_by_salesperson_city)
+
+
+
+
+CODE ANSWER
+
+['Sheet1']
+(5000, 18)
+   Order_ID          Order_Date  ... Salesperson Order_Status
+0  ORD00001 2025-06-10 11:05:00  ...        Neha    Delivered
+1  ORD00002 2025-05-16 14:49:00  ...       Kabir    Delivered
+2  ORD00003 2025-08-19 09:58:00  ...        Isha    Delivered
+3  ORD00004 2025-02-26 13:58:00  ...       Meera    Delivered
+4  ORD00005 2025-06-23 21:26:00  ...       Rohan     Returned
+
+[5 rows x 18 columns]
+Index(['Order_ID', 'Order_Date', 'Customer_ID', 'City', 'Region', 'Sales_Channel', 'Product', 'Category', 'Quantity', 'Unit_Price_INR', 'Discount_Rate', 'Sales_Amount_INR', 'Unit_Cost_INR', 'Total_Cost_INR', 'Profit_INR', 'Payment_Method',
+       'Salesperson', 'Order_Status'],
+      dtype='str')
+   Order_ID          Order_Date Customer_ID       City   Region Sales_Channel        Product     Category  Quantity  Unit_Price_INR  Discount_Rate  Sales_Amount_INR  Unit_Cost_INR  Total_Cost_INR  Profit_INR Payment_Method Salesperson Order_Status
+0  ORD00001 2025-06-10 11:05:00    CUST0632  Bengaluru    South     Instagram  Silver Anklet    Jewellery         4         1903.28           0.10           6851.81         968.75         3875.00     2976.81     Debit Card        Neha    Delivered
+1  ORD00002 2025-05-16 14:49:00    CUST0655      Thane     West         Store          Kurta      Fashion         3         1495.60           0.10           4038.12         659.35         1978.05     2060.07            UPI       Kabir    Delivered
+2  ORD00003 2025-08-19 09:58:00    CUST0535      Delhi    North     Instagram          Kurta      Fashion         5         1457.81           0.00           7289.05         640.54         3202.70     4086.35     Debit Card        Isha    Delivered
+3  ORD00004 2025-02-26 13:58:00    CUST0494     Nagpur  Central         Store     Laptop Bag  Accessories         1         1646.86           0.10           1482.17         819.58          819.58      662.59            UPI       Meera    Delivered
+4  ORD00005 2025-06-23 21:26:00    CUST0193      Delhi    North     Instagram     Headphones  Electronics         1         2390.76           0.15           2032.15        1322.08         1322.08      710.07            UPI       Rohan     Returned
+Order_ID            0
+Order_Date          0
+Customer_ID         0
+City                0
+Region              0
+Sales_Channel       0
+Product             0
+Category            0
+Quantity            0
+Unit_Price_INR      0
+Discount_Rate       0
+Sales_Amount_INR    0
+Unit_Cost_INR       0
+Total_Cost_INR      0
+Profit_INR          0
+Payment_Method      0
+Salesperson         0
+Order_Status        0
+dtype: int64
+0
+<StringArray>
+['Neha', 'Kabir', 'Isha', 'Meera', 'Rohan', 'Aarav', 'Vikram', 'Sana', 'Unknown']
+Length: 9, dtype: str
+<StringArray>
+['Debit Card', 'Upi', 'Net Banking', 'Credit Card', 'Cash', 'Unknown']
+Length: 6, dtype: str
+<StringArray>
+['Delivered', 'Returned', 'Cancelled']
+Length: 3, dtype: str
+the highest city wise profit Nashik - 2240904.92
+the highest region wise profit West - 14773337.91
+the highest product wise profit Diamond Pendant - 4154753.34
+the highest salesperson by profit Aarav - 2815914.35
+the lowest salesperson by profit Unknown - 56884.81
+
+
