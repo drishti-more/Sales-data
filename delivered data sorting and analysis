@@ -1,0 +1,78 @@
+import pandas as pd
+df=pd.read_excel(r"C:/Users/DRISHTI/Downloads/cleaned_sales_data.xlsx")
+df=df.dropna(subset=["Order_ID"])
+df["Order_Date"]=pd.to_datetime(df["Order_Date"])
+
+columns = ["City","Region","Sales_Channel","Product","Category","Payment_Method","Salesperson","Order_Status"]
+for col in columns:
+    df[col]=df[col].astype(str).str.strip().str.title()
+
+df=df[df["City"]!="Unknown"]
+delivered=df[df["Order_Status"]=="Delivered"]
+
+print("Order status count")
+print(df["Order_Status"].value_counts())
+
+payment_method=df[df["Payment_Method"]=="UPI"]
+print("Pythonayment method count")
+print(df["Payment_Method"].value_counts())
+
+print("Total sales,profit,margin(delivered)")
+total_sales=delivered["Sales_Amount_INR"].sum()
+total_profit=delivered["Profit_INR"].sum()
+print("Total sales:",round(total_sales,2))
+print("Total profit:",round(total_profit,2))
+print("profit margin %:" ,round(total_profit / total_sales * 100,2))
+
+print("Total profit by date")
+print(delivered.groupby(delivered["Order_Date"].dt.month)["Profit_INR"].sum().sort_values(ascending=False))
+
+print("Total profit by product")
+print(delivered.groupby("Product")["Profit_INR"].sum().sort_values(ascending=False))
+
+print("Highest profit by Region")
+print(delivered.groupby("Region")["Profit_INR"].max().sort_values(ascending=False))
+
+print("Total profit by city")
+print(delivered.groupby("City")["Profit_INR"].sum().sort_values(ascending=False))
+
+print("Total profit by category")
+print(delivered.groupby("Category")["Profit_INR"].sum().sort_values(ascending=False))
+
+print("Total profit by salesperson")
+print(delivered.groupby("Salesperson")["Profit_INR"].sum().sort_values(ascending=False))
+
+print("Average prodit by discount")
+print(delivered.groupby("Discount_Rate")["Profit_INR"].mean().sort_values(ascending=False))
+
+print("Total discount rate on profit")
+print(delivered.groupby("Discount_Rate")["Profit_INR"].sum().sort_values(ascending=False))
+
+print("Total sales by sales channel")
+print(delivered.groupby("Sales_Channel")["Sales_Amount_INR"].sum().sort_values(ascending=False))
+
+print("Total sales by product")
+print(delivered.groupby("Product")["Sales_Amount_INR"].sum().sort_values(ascending=False))
+
+print("Highest sales by product")
+print(delivered.groupby("Product")["Sales_Amount_INR"].max().sort_values(ascending=False))
+
+print("Total sales by Region")
+print(delivered.groupby("Region")["Sales_Amount_INR"].sum().sort_values(ascending=False))
+
+print("Total sales and payment method")
+print(delivered.groupby("Payment_Method")["Sales_Amount_INR"].count())
+
+print("Total sales by city")
+print(delivered.groupby("City")["Sales_Amount_INR"].sum().sort_values(ascending=False))
+
+print("Total sales by category")
+print(delivered.groupby("Category")["Sales_Amount_INR"].sum().sort_values(ascending=False))
+
+print("Total sales by salesperson")
+print(delivered.groupby("Salesperson")["Sales_Amount_INR"].sum().sort_values(ascending=False))
+
+
+
+
+
