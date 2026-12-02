@@ -1,0 +1,41 @@
+import pandas as pd
+path =r"C:/Users/DRISHTI/Downloads/sales_data.xlsx"
+print(pd.ExcelFile(path).sheet_names)
+df =pd.read_excel(path,sheet_name = "Raw_Data")
+print(df.shape)
+print(df.head())
+print(df.info())
+
+pd.set_option("display.max_columns",None)
+pd.set_option("display.width",250)
+print(df.columns)
+print(df.head())
+print(df.isnull().sum())
+
+df["City"]=df["City"].fillna("Unknown")
+print(df["City"])
+df["Salesperson"]=df["Salesperson"].fillna("unknown")
+print(df["Salesperson"])
+df["Payment_Method"]=df["Payment_Method"].fillna("unknown")
+print(df["Payment_Method"])
+df["Unit_Price_INR"]=df["Unit_Price_INR"].fillna(df["Unit_Price_INR"].median())
+print(df["Unit_Price_INR"])
+df["Discount_Rate"]=df["Discount_Rate"].fillna(0)
+print(df["Discount_Rate"])
+df["Quantity"]=df["Quantity"].fillna(df["Quantity"].median())
+print(df["Quantity"])
+print(df.isnull().sum())
+
+print(df.duplicated().sum())
+print(df.drop_duplicates())
+
+df = df.drop_duplicates().reset_index(drop=True)
+print(df)
+
+print(df.duplicated().sum())
+print(df.isnull().sum())
+
+df.to_excel(r"C:/Users/DRISHTI/Downloads/final_sales_data.xlsx",index=False)
+print("saved")
+
+
